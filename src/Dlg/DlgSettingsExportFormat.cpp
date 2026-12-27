@@ -254,7 +254,7 @@ void DlgSettingsExportFormat::createFunctionsPointsSelection (QHBoxLayout *layou
                                                   QVariant (EXPORT_POINTS_INTERVAL_UNITS_GRAPH));
   m_cmbFunctionsPointsEvenlySpacingUnits->addItem(exportPointsIntervalUnitsToString (EXPORT_POINTS_INTERVAL_UNITS_SCREEN),
                                                   QVariant (EXPORT_POINTS_INTERVAL_UNITS_SCREEN));
-  connect (m_cmbFunctionsPointsEvenlySpacingUnits, SIGNAL (activated (const QString &)),
+  connect (m_cmbFunctionsPointsEvenlySpacingUnits, SIGNAL (textActivated (const QString &)),
            this, SLOT (slotFunctionsPointsEvenlySpacedIntervalUnits (const QString &))); // activated() ignores code changes
   layoutPointsSelections->addWidget (m_cmbFunctionsPointsEvenlySpacingUnits, row, 3, 1, 1, Qt::AlignLeft);
 
@@ -339,7 +339,7 @@ void DlgSettingsExportFormat::createPreview(QGridLayout *layout, int &row)
                               QVariant (EXPORT_FILE_EXTENSION_TSV));
   m_cmbFileExtension->addItem(exportFileExtensionToPreviewString (EXPORT_FILE_EXTENSION_NOT_CSV_TSV),
                               QVariant (EXPORT_FILE_EXTENSION_NOT_CSV_TSV));
-  connect (m_cmbFileExtension, SIGNAL (activated (const QString &)),
+  connect (m_cmbFileExtension, SIGNAL (textActivated (const QString &)),
            this, SLOT (slotFileExtension (const QString &))); // activated() ignores code changes
   layout->addWidget (m_cmbFileExtension, row, 0, 1, 1, Qt::AlignLeft);
 
@@ -416,7 +416,7 @@ void DlgSettingsExportFormat::createRelationsPointsSelection (QHBoxLayout *layou
                                                                                      QVariant (EXPORT_POINTS_INTERVAL_UNITS_GRAPH));
   m_cmbRelationsPointsEvenlySpacingUnits->addItem(exportPointsIntervalUnitsToString (EXPORT_POINTS_INTERVAL_UNITS_SCREEN),
                                                                                      QVariant (EXPORT_POINTS_INTERVAL_UNITS_SCREEN));
-  connect (m_cmbRelationsPointsEvenlySpacingUnits, SIGNAL (activated (const QString &)),
+  connect (m_cmbRelationsPointsEvenlySpacingUnits, SIGNAL (textActivated (const QString &)),
            this, SLOT (slotRelationsPointsEvenlySpacedIntervalUnits (const QString &))); // activated() ignores code changes
   layoutPointsSelections->addWidget (m_cmbRelationsPointsEvenlySpacingUnits, row, 3, 1, 1, Qt::AlignLeft);
 

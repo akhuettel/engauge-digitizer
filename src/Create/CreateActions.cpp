@@ -613,7 +613,7 @@ void CreateActions::createView (MainWindow &mw)
   connect (mw.m_actionZoomIn, SIGNAL (triggered ()), &mw, SLOT (slotViewZoomIn ()));
 
   mw.m_mapperZoomFactor = new QSignalMapper (&mw);
-  connect (mw.m_mapperZoomFactor, SIGNAL (mapped (int)), &mw, SLOT (slotViewZoomFactorInt (int)));
+  connect (mw.m_mapperZoomFactor, SIGNAL (mappedInt (int)), &mw, SLOT (slotViewZoomFactorInt (int)));
 
   mw.m_actionZoom16To1 = new QAction (tr ("16:1 (1600%)"), &mw);
   mw.m_actionZoom16To1->setCheckable (true);

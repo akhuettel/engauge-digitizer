@@ -88,7 +88,7 @@ void DlgSettingsGridDisplay::createDisplayCommon (QGridLayout *layout, int &row)
   m_cmbColor = new QComboBox;
   m_cmbColor->setWhatsThis (tr ("Select a color for the lines"));
   populateColorComboWithoutTransparent (*m_cmbColor);
-  connect (m_cmbColor, SIGNAL (activated (const QString &)), this, SLOT (slotColor (const QString &))); // activated() ignores code changes
+  connect (m_cmbColor, SIGNAL (textActivated (const QString &)), this, SLOT (slotColor (const QString &))); // activated() ignores code changes
   layoutCommon->addWidget (m_cmbColor, rowCommon++, 2);
 
   QLabel *labelLineWidth = new QLabel (QString ("%1:").arg (tr ("Line width")));
@@ -133,7 +133,7 @@ void DlgSettingsGridDisplay::createDisplayGridLinesX (QGridLayout *layout, int &
                          QVariant (GRID_COORD_DISABLE_STEP));
   m_cmbDisableX->addItem(gridCoordDisableToString (GRID_COORD_DISABLE_STOP),
                          QVariant (GRID_COORD_DISABLE_STOP));
-  connect (m_cmbDisableX, SIGNAL (activated (const QString &)), this, SLOT (slotDisableX (const QString &))); // activated() ignores code changes
+  connect (m_cmbDisableX, SIGNAL (textActivated (const QString &)), this, SLOT (slotDisableX (const QString &))); // activated() ignores code changes
   layoutGroup->addWidget (m_cmbDisableX, 0, 1);
 
   QLabel *labelCount = new QLabel (QString ("%1:").arg (tr ("Count")));
@@ -209,7 +209,7 @@ void DlgSettingsGridDisplay::createDisplayGridLinesY (QGridLayout *layout, int &
                          QVariant (GRID_COORD_DISABLE_STEP));
   m_cmbDisableY->addItem(gridCoordDisableToString (GRID_COORD_DISABLE_STOP),
                          QVariant (GRID_COORD_DISABLE_STOP));
-  connect (m_cmbDisableY, SIGNAL (activated (const QString &)), this, SLOT (slotDisableY (const QString &))); // activated() ignores code changes
+  connect (m_cmbDisableY, SIGNAL (textActivated (const QString &)), this, SLOT (slotDisableY (const QString &))); // activated() ignores code changes
   layoutGroup->addWidget (m_cmbDisableY, 0, 1);
 
   QLabel *labelCount = new QLabel (QString ("%1:").arg (tr ("Count")));

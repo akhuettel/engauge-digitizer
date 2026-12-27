@@ -102,7 +102,7 @@ void DlgSettingsDigitizeCurve::createControls (QGridLayout *layout,
   ENGAUGE_ASSERT (m_cmbSize->count() == NUM_CURSOR_SIZES);
   m_cmbSize->setWhatsThis (tr ("Horizontal and vertical size of the cursor in pixels"));
   layoutCursor->addWidget (m_cmbSize, rowCursor++, 1);
-  connect (m_cmbSize, SIGNAL (currentIndexChanged (const QString &)), this, SLOT (slotCursorSize (const QString &)));
+  connect (m_cmbSize, SIGNAL (currentTextChanged (const QString &)), this, SLOT (slotCursorSize (const QString &)));
 
   QLabel *labelInnerRadius = new QLabel(QString ("%1:").arg (tr ("Inner radius (pixels)")));
   layoutCursor->addWidget (labelInnerRadius, rowCursor, 0);
@@ -111,7 +111,7 @@ void DlgSettingsDigitizeCurve::createControls (QGridLayout *layout,
   m_spinInnerRadius->setRange (INNER_RADIUS_MIN, INNER_RADIUS_MAX);
   m_spinInnerRadius->setWhatsThis (tr ("Radius of circle at the center of the cursor that will remain empty"));
   layoutCursor->addWidget (m_spinInnerRadius, rowCursor++, 1);
-  connect (m_spinInnerRadius, SIGNAL (valueChanged(const QString &)), this, SLOT (slotCursorInnerRadius (const QString &)));
+  connect (m_spinInnerRadius, SIGNAL (textChanged(const QString &)), this, SLOT (slotCursorInnerRadius (const QString &)));
 
   QLabel *labelLineWidth = new QLabel(QString ("%1:").arg (tr ("Line width (pixels)")));
   layoutCursor->addWidget (labelLineWidth, rowCursor, 0);
@@ -120,7 +120,7 @@ void DlgSettingsDigitizeCurve::createControls (QGridLayout *layout,
   m_spinLineWidth->setRange (LINE_WIDTH_MIN, LINE_WIDTH_MAX);
   m_spinLineWidth->setWhatsThis (tr ("Width of each arm of the cross of the cursor"));
   layoutCursor->addWidget (m_spinLineWidth, rowCursor++, 1);
-  connect (m_spinLineWidth, SIGNAL (valueChanged(const QString &)), this, SLOT (slotCursorLineWidth (const QString &)));
+  connect (m_spinLineWidth, SIGNAL (textChanged(const QString &)), this, SLOT (slotCursorLineWidth (const QString &)));
 }
 
 void DlgSettingsDigitizeCurve::createOptionalSaveDefault (QHBoxLayout * /* layout */)

@@ -93,7 +93,7 @@ void DlgSettingsCurveProperties::createCurveName (QGridLayout *layout,
 
   m_cmbCurveName = new QComboBox ();
   m_cmbCurveName->setWhatsThis (tr ("Name of the curve that is currently selected for editing"));
-  connect (m_cmbCurveName, SIGNAL (activated (const QString &)), this, SLOT (slotCurveName (const QString &))); // activated() ignores code changes
+  connect (m_cmbCurveName, SIGNAL (textActivated (const QString &)), this, SLOT (slotCurveName (const QString &))); // activated() ignores code changes
   layout->addWidget (m_cmbCurveName, row, 2, 1, 1);
 
   createWhatsThis (layout,
@@ -130,7 +130,7 @@ void DlgSettingsCurveProperties::createLine (QGridLayout *layout,
   m_cmbLineColor->setWhatsThis (tr ("Select a color for the lines drawn between points.\n\n"
                                     "This applies only to graph curves. No lines are ever drawn between axis points."));
   populateColorComboWithTransparent (*m_cmbLineColor);
-  connect (m_cmbLineColor, SIGNAL (activated (const QString &)), this, SLOT (slotLineColor (const QString &))); // activated() ignores code changes
+  connect (m_cmbLineColor, SIGNAL (textActivated (const QString &)), this, SLOT (slotLineColor (const QString &))); // activated() ignores code changes
   layoutGroup->addWidget (m_cmbLineColor, 1, 1);
 
   QLabel *labelLineType = new QLabel (QString ("%1:").arg (tr ("Connect as")));
@@ -153,7 +153,7 @@ void DlgSettingsCurveProperties::createLine (QGridLayout *layout,
                                    "with smooth lines between successive points, using natural cubic splines of (x,y) pairs versus "
                                    "scalar ordinal (t) values.\n\n"
                                     "This applies only to graph curves. No lines are ever drawn between axis points."));
-  connect (m_cmbLineType, SIGNAL (activated (const QString &)), this, SLOT (slotLineType (const QString &))); // activated() ignores code changes
+  connect (m_cmbLineType, SIGNAL (textActivated (const QString &)), this, SLOT (slotLineType (const QString &))); // activated() ignores code changes
   layoutGroup->addWidget (m_cmbLineType, 2, 1);
 }
 
@@ -189,7 +189,7 @@ void DlgSettingsCurveProperties::createPoint (QGridLayout *layout,
                             POINT_SHAPE_TRIANGLE2);
   m_cmbPointShape->addItem (pointShapeToString (POINT_SHAPE_X),
                             POINT_SHAPE_X);
-  connect (m_cmbPointShape, SIGNAL (activated (const QString &)), this, SLOT (slotPointShape (const QString &))); // activated() ignores code changes
+  connect (m_cmbPointShape, SIGNAL (textActivated (const QString &)), this, SLOT (slotPointShape (const QString &))); // activated() ignores code changes
   layoutGroup->addWidget (m_cmbPointShape, 0, 1);
 
   QLabel *labelPointRadius = new QLabel (QString ("%1:").arg (tr ("Radius")));
@@ -219,7 +219,7 @@ void DlgSettingsCurveProperties::createPoint (QGridLayout *layout,
   m_cmbPointColor = new QComboBox (m_groupPoint);
   m_cmbPointColor->setWhatsThis (tr ("Select a color for the line used to draw the point shapes"));
   populateColorComboWithoutTransparent (*m_cmbPointColor);
-  connect (m_cmbPointColor, SIGNAL (activated (const QString &)), this, SLOT (slotPointColor (const QString &))); // activated() ignores code changes
+  connect (m_cmbPointColor, SIGNAL (textActivated (const QString &)), this, SLOT (slotPointColor (const QString &))); // activated() ignores code changes
   layoutGroup->addWidget (m_cmbPointColor, 3, 1);
 }
 

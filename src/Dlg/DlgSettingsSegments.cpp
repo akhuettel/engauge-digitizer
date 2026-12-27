@@ -85,7 +85,7 @@ void DlgSettingsSegments::createControls (QGridLayout *layout,
                                      "Only segments with more points will be created.\n\n"
                                      "This value should be as large as possible to reduce memory usage. This value has "
                                      "a lower limit"));
-  connect (m_spinMinLength, SIGNAL (valueChanged (const QString &)), this, SLOT (slotMinLength (const QString &)));
+  connect (m_spinMinLength, SIGNAL (textChanged (const QString &)), this, SLOT (slotMinLength (const QString &)));
   layout->addWidget(m_spinMinLength, row++, 2);
 
   QLabel *labelPointSeparation = new QLabel(QString ("%1:").arg (tr ("Point separation (pixels)")));
@@ -98,7 +98,7 @@ void DlgSettingsSegments::createControls (QGridLayout *layout,
                                            "If Fill Corners is enabled, then additional points will be inserted at corners so some points "
                                            "will be closer.\n\n"
                                            "This value has a lower limit"));
-  connect (m_spinPointSeparation, SIGNAL (valueChanged (const QString &)), this, SLOT (slotPointSeparation (const QString &)));
+  connect (m_spinPointSeparation, SIGNAL (textChanged (const QString &)), this, SLOT (slotPointSeparation (const QString &)));
   layout->addWidget (m_spinPointSeparation, row++, 2);
 
   QLabel *labelFillCorners = new QLabel (QString ("%1:").arg (tr ("Fill corners")));
@@ -136,7 +136,7 @@ void DlgSettingsSegments::createControls (QGridLayout *layout,
   m_cmbLineColor = new QComboBox;
   m_cmbLineColor->setWhatsThis (tr ("Select a color for the lines drawn along a segment"));
   populateColorComboWithTransparent (*m_cmbLineColor);
-  connect (m_cmbLineColor, SIGNAL (activated (const QString &)),
+  connect (m_cmbLineColor, SIGNAL (textActivated (const QString &)),
            this, SLOT (slotLineColor (const QString &))); // activated() ignores code changes
   layout->addWidget (m_cmbLineColor, row++, 2);
 
@@ -163,7 +163,7 @@ void DlgSettingsSegments::createControls (QGridLayout *layout,
                                 QVariant (INACTIVE_OPACITY_224));
   m_cmbInactiveOpacity->addItem (inactiveOpacityEnumToQString (INACTIVE_OPACITY_256),
                                 QVariant (INACTIVE_OPACITY_256));
-  connect (m_cmbInactiveOpacity, SIGNAL (activated (const QString &)),
+  connect (m_cmbInactiveOpacity, SIGNAL (textActivated (const QString &)),
            this, SLOT (slotInactiveOpacity (const QString &))); // activated() ignores code changes
   layout->addWidget (m_cmbInactiveOpacity, row++, 2);
 }
